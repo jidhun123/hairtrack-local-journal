@@ -1,0 +1,29 @@
+name: Offline journal
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Unit tests and reproducible HTML
+        run: |
+          node --test core.test.cjs
+          python build.py
+          git diff --exit-code -- HairTrack.html
+      - name: Test synthetic journal in offline Chromium
+        run: |
+          python -m pip install playwright==1.56.0 Pillow
+          python -m playwright install --with-deps chromium --only-shell
+          python browser_test.py

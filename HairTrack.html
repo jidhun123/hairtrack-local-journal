@@ -1,0 +1,1594 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; font-src 'none'"><title>HairTrack — private observation journal</title><style>:root {
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: #18312c;
+  background: #f5f7f2;
+  line-height: 1.5;
+  accent-color: #194b42;
+  --forest: #184b42;
+  --muted: #556a61;
+  --border: #d7e2d8;
+  --cream: #f0f5ef;
+  --danger: #942c38;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 280px;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+[hidden] {
+  display: none !important;
+}
+a {
+  color: var(--forest);
+  text-underline-offset: 3px;
+}
+:focus-visible,
+.file:focus-within {
+  outline: 3px solid #b67632;
+  outline-offset: 3px;
+}
+.skip {
+  position: absolute;
+  top: -100px;
+  background: white;
+  padding: 1rem;
+}
+.skip:focus {
+  top: 0;
+  z-index: 10;
+}
+header {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 15px max(16px, calc((100% - 1120px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand svg {
+  background: var(--forest);
+  color: white;
+  border-radius: 13px;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  padding: 3px;
+}
+.brand h1 {
+  font-size: 1.3rem;
+  margin: 0;
+  letter-spacing: -0.05em;
+}
+.brand h1 span {
+  color: #4a7867;
+}
+.brand small {
+  color: var(--muted);
+  display: block;
+  font-size: 0.74rem;
+}
+.tag {
+  font-size: 0.74rem;
+  font-weight: 640;
+  background: #eaf1e9;
+  border: 1px solid var(--border);
+  color: #31564b;
+  padding: 6px 12px;
+  border-radius: 999px;
+  max-width: 160px;
+  text-align: center;
+}
+main {
+  max-width: 1120px;
+  width: calc(100% - 36px);
+  margin: 24px auto 40px;
+}
+.hero {
+  background: linear-gradient(145deg, #173e38, #286451);
+  border-radius: 24px;
+  color: #fff;
+  padding: 32px;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 26px;
+  align-items: center;
+  box-shadow: 0 15px 50px #143d2e15;
+}
+.hero h2 {
+  font-size: clamp(2rem, 5vw, 3.3rem);
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+  margin: 8px 0;
+}
+.hero h2 span {
+  color: #b5dec2;
+}
+.hero p {
+  max-width: 480px;
+  color: #e2eee5;
+  margin: 12px 0 17px;
+}
+.hero .eyebrow {
+  color: #a5d8b5;
+}
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  color: #3f7566;
+  margin: 0 0 6px;
+}
+.vault {
+  background: #ffffff16;
+  border: 1px solid #ffffff25;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 22px;
+  align-self: stretch;
+}
+.vault strong {
+  font-size: 3.8rem;
+  line-height: 1.1;
+  letter-spacing: -0.06em;
+}
+.vault p {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+}
+.vault hr {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid #ffffff30;
+  margin: 13px 0;
+}
+.vault small,
+.vault span {
+  color: #e1eee6;
+  font-size: 0.8rem;
+}
+.vault span {
+  font-weight: 650;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.primary,
+.secondary,
+.danger,
+.file,
+.text {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 10px 14px;
+  min-height: 44px;
+  font-weight: 650;
+  font-size: 0.88rem;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.primary {
+  background: var(--forest);
+  color: white;
+}
+.secondary,
+.file {
+  background: white;
+  color: var(--forest);
+  border-color: #b6cbbb;
+}
+.hero .primary {
+  background: #d8efdf;
+  color: #174239;
+}
+.hero .secondary {
+  background: transparent;
+  color: white;
+  border-color: #91b8a6;
+}
+.file {
+  background: #e9f2e9;
+  position: relative;
+  cursor: pointer;
+}
+.file.alt {
+  background: white;
+}
+.file input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.danger {
+  background: var(--danger);
+  color: white;
+}
+.text {
+  color: var(--forest);
+  text-decoration: underline;
+  background: none;
+  padding: 5px;
+}
+.full {
+  width: 100%;
+  margin-top: 10px;
+}
+nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin: 22px 0 8px;
+  background: white;
+  border: 1px solid var(--border);
+  padding: 5px;
+  border-radius: 14px;
+}
+nav button {
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--muted);
+  background: white;
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 6px;
+  min-height: 44px;
+}
+nav button[aria-current="page"] {
+  background: #dcece1;
+  color: var(--forest);
+}
+#status {
+  min-height: 16px;
+  color: var(--forest);
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin: 7px 0;
+}
+#status.error {
+  color: var(--danger);
+}
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 12px 0 15px;
+}
+.heading h2,
+.education h2 {
+  font-size: clamp(1.3rem, 3.4vw, 1.76rem);
+  line-height: 1.25;
+  margin: 0;
+  letter-spacing: -0.035em;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 4px 24px #143d2e0b;
+  min-width: 0;
+}
+.card h3 {
+  font-size: 1.08rem;
+  margin: 0 0 10px;
+}
+.card h3:not(:first-child) {
+  margin-top: 20px;
+}
+.card h3 small {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 550;
+}
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 13px;
+}
+.fields.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+label {
+  font-size: 0.85rem;
+  font-weight: 630;
+  color: #344e43;
+  display: block;
+  min-width: 0;
+}
+select,
+input[type="date"],
+textarea {
+  width: 100%;
+  min-width: 0;
+  display: block;
+  background: #fbfdfb;
+  border: 1px solid #c9d8ce;
+  border-radius: 10px;
+  padding: 10px 11px;
+  margin-top: 6px;
+  min-height: 44px;
+  color: #18312c;
+  font-size: 0.92rem;
+}
+textarea {
+  resize: vertical;
+}
+.check {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  font-weight: 500;
+  padding: 8px 0;
+  line-height: 1.4;
+}
+.check input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin: 2px 0 0;
+}
+.muted {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 9px 0;
+}
+.hint,
+.quality {
+  background: #f1f5ec;
+  border: 1px solid #d7e1cf;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 0.84rem;
+  color: #365348;
+  margin: 12px 0;
+}
+.quality.warning,
+.hint {
+  background: #f9f5e7;
+  border-color: #e6dabc;
+  color: #6d532e;
+}
+.quality p {
+  margin: 6px 0;
+}
+.quality ul {
+  padding-left: 18px;
+  margin: 6px 0;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin: 9px 0;
+}
+.metrics div {
+  background: #ffffffbf;
+  border: 1px solid var(--border);
+  padding: 7px;
+  border-radius: 8px;
+}
+.metrics small,
+.metrics strong {
+  display: block;
+}
+.metrics small {
+  font-size: 0.73rem;
+}
+.preview {
+  height: 270px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  border: 1px solid #cbd9cd;
+  overflow: hidden;
+  background: #edf3ed;
+  position: relative;
+}
+.preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #dce6dc;
+}
+.preview #preview-grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.preview #empty-preview {
+  text-align: center;
+  color: var(--muted);
+}
+.preview #empty-preview svg {
+  width: 160px;
+  height: 125px;
+  stroke: #83a094;
+  stroke-width: 1.7;
+  fill: none;
+}
+.preview p {
+  margin: 0;
+  font-weight: 650;
+}
+.preview small {
+  font-size: 0.76rem;
+}
+.reference {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #eef4ed;
+  padding: 9px;
+  border-radius: 11px;
+  margin: 8px 0;
+}
+.reference img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.reference small {
+  display: block;
+}
+.comp {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+}
+.comp figure {
+  margin: 0;
+  min-width: 0;
+}
+.comp figure > div {
+  aspect-ratio: 1;
+  max-height: 430px;
+  background: #e9f0e8;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.comp img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.comp span,
+.comp figcaption {
+  font-size: 0.84rem;
+  color: var(--muted);
+  padding: 6px;
+  text-align: center;
+}
+.entry {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.entry img,
+.diary-icon {
+  width: 90px;
+  height: 90px;
+  border-radius: 12px;
+  background: #edf3ec;
+  object-fit: contain;
+}
+.diary-icon {
+  display: grid;
+  place-items: center;
+  color: var(--forest);
+  font-size: 2rem;
+}
+.entry p {
+  font-size: 0.87rem;
+  margin: 5px 0;
+  color: var(--muted);
+  white-space: pre-wrap;
+}
+.entry .text {
+  color: var(--danger);
+}
+ul {
+  color: var(--muted);
+  font-size: 0.87rem;
+  padding-left: 20px;
+}
+li {
+  margin: 8px 0;
+}
+details {
+  color: var(--muted);
+  font-size: 0.87rem;
+  margin-top: 13px;
+}
+summary {
+  font-weight: 650;
+  color: #31594b;
+  cursor: pointer;
+  min-height: 33px;
+  padding: 5px 0;
+}
+.education {
+  background: #eff4ed;
+  margin-top: 28px;
+  font-size: 0.87rem;
+}
+.education p:not(.eyebrow) {
+  color: var(--muted);
+}
+footer {
+  background: #e6efe5;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  padding: 18px max(18px, calc((100% - 1120px) / 2));
+  gap: 10px;
+  color: #4c665a;
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+dialog {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  width: min(420px, calc(100% - 36px));
+  padding: 21px;
+  color: #18312c;
+}
+dialog::backdrop {
+  background: #15342aae;
+}
+dialog h2 {
+  font-size: 1.3rem;
+  margin: 0;
+}
+@media (max-width: 760px) {
+  main {
+    width: calc(100% - 24px);
+    margin-top: 15px;
+  }
+  header {
+    padding: 12px;
+  }
+  .brand h1 {
+    font-size: 1.16rem;
+  }
+  .brand small {
+    font-size: 0.68rem;
+  }
+  .brand svg {
+    width: 38px;
+    height: 38px;
+  }
+  header > .tag {
+    max-width: 98px;
+    font-size: 0.67rem;
+    padding: 5px 8px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 22px 18px;
+    gap: 16px;
+    border-radius: 18px;
+  }
+  .vault {
+    padding: 14px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 10px;
+    align-content: start;
+  }
+  .vault small:first-child,
+  .vault small:last-child,
+  .vault span,
+  .vault hr {
+    grid-column: 1/-1;
+  }
+  .vault strong {
+    font-size: 2.6rem;
+  }
+  .vault p {
+    align-self: center;
+    font-size: 0.82rem;
+    margin: 0;
+  }
+  .vault hr {
+    margin: 6px 0;
+  }
+  nav button {
+    font-size: 0.77rem;
+    padding: 9px 4px;
+    overflow-wrap: anywhere;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    padding: 15px;
+  }
+  .heading {
+    align-items: start;
+  }
+  .heading .tag {
+    max-width: 110px;
+  }
+  .fields.three {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fields.three label:first-child {
+    grid-column: 1/-1;
+  }
+  .entry {
+    grid-template-columns: 65px 1fr;
+    gap: 10px;
+  }
+  .entry img,
+  .diary-icon {
+    width: 65px;
+    height: 65px;
+  }
+  .entry .text {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .preview {
+    height: 240px;
+  }
+  footer {
+    flex-direction: column;
+  }
+  .comp span,
+  .comp figcaption {
+    font-size: 0.75rem;
+  }
+}
+@media (max-width: 340px) {
+  .fields,
+  .fields.three {
+    grid-template-columns: 1fr;
+  }
+  .hero .actions button {
+    width: 100%;
+  }
+  .heading {
+    display: block;
+  }
+  .heading .tag {
+    margin-top: 6px;
+  }
+  .file {
+    width: 100%;
+  }
+  .brand small {
+    max-width: 130px;
+  }
+}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 28c10-2 7-15 15-20M17 32c9-2 8-15 15-20M8 19c5-1 6-6 10-10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"/></svg><div><h1>HairTrack</h1><small>Private observation journal · prototype</small></div></div><div id="mode-label" class="tag">Your private records</div></header>
+<main id="main"><section class="hero"><div><p class="eyebrow">● LOCAL-FIRST · NO ACCOUNT</p><h2>See your journey,<br><span>not a diagnosis.</span></h2><p>A calmer way to document consistent scalp photos and your own observations, then share what matters with a clinician.</p><div class="actions"><button id="start-capture" class="primary">Begin a check-in</button><button id="demo-toggle" class="secondary">Explore synthetic demo</button></div></div><div class="vault"><small>LOCAL JOURNAL</small><strong id="record-count">0</strong><p id="record-caption">entries in this browser</p><hr><span id="storage-status" role="status">Opening local vault…</span><small>Local browser storage is not encryption.</small></div></section>
+<p id="demo-notice" class="hint" hidden><strong>Synthetic demo only.</strong> Illustrative pattern cards, not patient photos. Temporary, separate from your records.</p>
+<nav aria-label="HairTrack sections"><button data-tab="capture" aria-current="page">◎ Capture</button><button data-tab="compare">⇄ Compare</button><button data-tab="journal">≡ Journal</button><button data-tab="privacy">◇ Privacy &amp; export</button></nav><p id="status" role="status" aria-live="polite"></p>
+<section id="capture-panel"><div class="heading"><div><p class="eyebrow">01 · GUIDED CAPTURE</p><h2>Make the next photo comparable</h2></div><span class="tag">Optional weekly check-in</span></div>
+<p id="capture-demo-lock" class="hint" hidden>Exit demo mode to save your own records.</p>
+<form id="capture-form" novalidate><div class="grid"><div class="card"><div class="fields"><label>Capture date<input id="entry-date" type="date" required></label><label>View<select id="region"></select></label></div>
+<div id="photo-section"><div class="preview"><div id="empty-preview"><svg viewBox="0 0 200 160" aria-hidden="true"><ellipse cx="100" cy="77" rx="48" ry="60" stroke-dasharray="5 7"/><path d="M76 21v112M124 21v112M48 77h104M100 12v134" stroke-dasharray="4 6"/><path d="M20 43V15h28M152 15h28v28M20 117v28h28M152 145h28v-28"/></svg><p>Center the selected area</p><small>Reuse a similar angle and frame.</small></div><img id="preview-image" alt="Your selected photo" hidden><svg id="preview-grid" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true" hidden><path d="M100 0V300M200 0V300M0 100H300M0 200H300" stroke="white" stroke-opacity=".5" stroke-dasharray="5 7" fill="none"/></svg></div>
+<p class="muted" id="view-instruction"></p><div class="actions"><label class="file">Choose a photo<input id="photo-file" type="file" accept="image/*"></label><label class="file alt">Open camera<input id="camera-file" type="file" accept="image/*" capture="environment"></label><button type="button" class="text" id="clear-photo" hidden>Remove preview</button></div>
+<div id="capture-quality" class="quality" aria-live="polite"><strong>On-device image check</strong><p>Choose a photo to inspect brightness, visible edge detail, clipping and image size. Photography heuristics only.</p></div>
+<label class="check"><input id="photo-consent" type="checkbox"><span>I choose to store this resized photo in this browser. It is not encrypted by this app.</span></label></div></div>
+<div class="card"><div id="protocol-box"><h3>Repeatable setup</h3><p class="muted">Use your earlier photo as a framing reference. Angle, distance and hair positioning are self-confirmed, not automatically detected.</p><div class="reference" id="reference-box" hidden><img id="reference-image" alt="Previous photo for framing"><div><strong>Previous view</strong><small id="reference-date"></small></div></div>
+<label class="check"><input id="check-angle" type="checkbox"><span>Same view and head angle</span></label><label class="check"><input id="check-lighting" type="checkbox"><span>Similar diffuse lighting; no harsh glare</span></label><label class="check"><input id="check-distance" type="checkbox"><span>Similar camera distance, zoom and framing</span></label><label class="check"><input id="check-hair" type="checkbox"><span>Similar dry hair, style and parting</span></label><p class="hint">Hairstyle, lighting, wetness and position can change apparent scalp visibility without a biological change.</p></div>
+<h3>How are you doing? <small>Optional</small></h3><div class="fields"><label>Shedding (your perception)<select id="shedding"><option value="">Not recorded</option><option>Less than usual</option><option>Usual for me</option><option>More than usual</option><option>Unsure</option></select></label><label>Wellbeing (your perception)<select id="wellbeing"><option value="">Not recorded</option><option>Doing well</option><option>Okay</option><option>Stressed or low</option><option>Prefer not to say</option></select></label></div><label>Notes<textarea id="notes" maxlength="1000" rows="4" placeholder="Anything you want to remember"></textarea></label><p class="muted">Skip any questions. Saving stores this entry in your browser. No health scores or hair predictions.</p><button class="primary full" id="save-entry">Save entry</button></div></div></form></section>
+<section id="compare-panel" hidden><div class="heading"><div><p class="eyebrow">02 · WEEK-BY-WEEK</p><h2>Compare the same view</h2></div><span class="tag">Visual only</span></div><div class="card"><p class="muted">Choose two dates and look at matching images. The technical check flags capture differences; it does not measure hair growth, loss, scalp coverage or follicles.</p><div class="fields three"><label>Scalp view<select id="compare-region"></select></label><label>Earlier photo<select id="compare-before"></select></label><label>Later photo<select id="compare-after"></select></label></div>
+<div class="comp"><figure><div><img id="photo-before" alt="Earlier selected image" hidden><span id="before-empty">No earlier photo</span></div><figcaption id="caption-before">Earlier</figcaption></figure><figure><div><img id="photo-after" alt="Later selected image" hidden><span id="after-empty">No later photo</span></div><figcaption id="caption-after">Later</figcaption></figure></div><div id="comparison-result" class="quality" aria-live="polite"></div><details><summary>What can affect appearance?</summary><p>Haircuts, hair colour, moisture, oil, styling, flash, angle, distance and exposure can change what the camera sees. These metrics are not indicators of scalp health.</p></details></div></section>
+<section id="journal-panel" hidden><div class="heading"><div><p class="eyebrow">03 · PERSONAL TIMELINE</p><h2>Your observation journal</h2></div><span class="tag">Your words, not scores</span></div><div id="journal-list"></div></section>
+<section id="privacy-panel" hidden><div class="heading"><div><p class="eyebrow">04 · YOUR DATA</p><h2>Your records stay with you</h2></div><span class="tag">No cloud sync</span></div><div class="grid"><article class="card"><h3>Download a data file</h3><p class="muted">JSON includes dates, notes and technical metadata. Photos are omitted by default. Exports are unencrypted and contain sensitive personal details.</p><label class="check"><input id="include-photos" type="checkbox"><span>Also include resized photos in this download</span></label><p class="hint" id="export-warning" hidden>Warning: photos and diary details are sensitive personal health information. Store and share only where you trust.</p><button class="secondary full" id="download-data">Download data file</button><h3>Clinician-friendly text summary</h3><p class="muted">Plain-text timeline of observations and technical flags, no image payload. Not diagnostic. Review before sharing.</p><button class="secondary full" id="download-summary">Download clinician summary</button></article>
+<article class="card"><h3>Local storage, not encryption</h3><ul><li>Photos are resized and JPEG re-encoded in the browser, discarding original metadata. The original file is not stored by the app.</li><li>Entries remain in this browser profile's IndexedDB. Anyone with access to this profile or files may read them.</li><li>No account, analytics, upload or remote service. Clearing browser data, moving the file or private mode can remove or isolate records.</li><li>Exports and device backups are outside the app's control.</li></ul><button class="danger full" id="delete-all">Delete all local records</button><p class="muted">Deletion clears this app's record store, not exports or device backups.</p></article></div></section>
+<section class="card education"><p class="eyebrow">EVIDENCE &amp; LIMITATIONS</p><h2>A notebook, not a medical device.</h2><p>Consistent photographs can make visual review useful, but this prototype does not estimate density, diagnose conditions, predict outcomes or recommend treatment. If concerned about hair loss, consider discussing it with a dermatologist.</p><details><summary>Sources and technical limitations</summary><ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/39152787/" target="_blank" rel="noopener noreferrer">Takwale et al., standardized hair-loss photography (2025)</a> — clinical context for repeatable views, not a protocol implemented or validated here.</li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3129132/" target="_blank" rel="noopener noreferrer">Clinical Photography for Trichology Practice (2011)</a> — supports consistency in hair preparation, lighting and camera position.</li><li><a href="https://www.aad.org/public/diseases/hair-loss/treatment/diagnosis-treat" target="_blank" rel="noopener noreferrer">American Academy of Dermatology: hair-loss diagnosis and treatment</a> — diagnosis is a clinical process.</li></ul><p>Fixed, unvalidated pixel thresholds may be affected by hair and skin tones, backgrounds, texture, device and lighting. Angle and distance are only self-reported. No trained AI model or clinical validation is included.</p></details></section></main><footer>HAIRTRACK AI / PRIVATE PROTOTYPE v0.1 <span>Designed for observation, not diagnosis.</span></footer>
+<dialog id="delete-dialog" aria-labelledby="delete-title"><h2 id="delete-title">Delete local records?</h2><p id="delete-message"></p><div class="actions"><button class="secondary" id="cancel-delete">Cancel</button><button class="danger" id="confirm-delete">Delete everything</button></div></dialog>
+<script>(function (root, factory) {
+  const api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.HairTrackCore = api;
+})(globalThis, function () {
+  "use strict";
+  const REGIONS = {
+      hairline: "Front hairline",
+      left: "Left temple",
+      right: "Right temple",
+      crown: "Crown / top",
+      part: "Central part",
+      diary: "Diary only",
+    },
+    CHECKS = ["angle", "lighting", "hair", "distance"];
+  const rounded = (n, d = 1) => Number(n.toFixed(d)),
+    hasPhoto = (e) =>
+      typeof e.image === "string" &&
+      e.image.startsWith("data:image/jpeg;base64,"),
+    isConfirmed = (e) => CHECKS.every((k) => e.checks?.[k] === true);
+  function analyzePixels(image, sourceWidth, sourceHeight) {
+    const { data, width, height } = image;
+    if (
+      width < 2 ||
+      height < 2 ||
+      data.length !== width * height * 4 ||
+      !(sourceWidth > 0 && sourceHeight > 0)
+    )
+      throw new Error("Invalid image dimensions");
+    const levels = new Float64Array(width * height);
+    let sum = 0,
+      dark = 0,
+      bright = 0,
+      edgeSum = 0,
+      edges = 0;
+    for (let i = 0; i < levels.length; i++) {
+      const k = i * 4,
+        l = 0.2126 * data[k] + 0.7152 * data[k + 1] + 0.0722 * data[k + 2];
+      levels[i] = l;
+      sum += l;
+      if (l < 20) dark++;
+      if (l > 235) bright++;
+    }
+    for (let y = 0; y < height; y++)
+      for (let x = 0; x < width; x++) {
+        let i = y * width + x;
+        if (x + 1 < width) {
+          edgeSum += Math.abs(levels[i] - levels[i + 1]);
+          edges++;
+        }
+        if (y + 1 < height) {
+          edgeSum += Math.abs(levels[i] - levels[i + width]);
+          edges++;
+        }
+      }
+    const mean = rounded(sum / levels.length),
+      edge = rounded(edgeSum / edges),
+      darkPercent = rounded((100 * dark) / levels.length),
+      brightPercent = rounded((100 * bright) / levels.length),
+      flags = [];
+    if (mean < 45 || darkPercent > 60) flags.push("Very dark or underexposed");
+    if (mean > 215 || brightPercent > 60)
+      flags.push("Very bright or overexposed");
+    if (edge < 3) flags.push("Low visible edge detail");
+    if (Math.min(sourceWidth, sourceHeight) < 480)
+      flags.push("Small source image");
+    return {
+      mean,
+      edge,
+      darkPercent,
+      brightPercent,
+      aspect: rounded(sourceWidth / sourceHeight, 3),
+      sourceWidth,
+      sourceHeight,
+      flags,
+    };
+  }
+  function compareRecords(a, b) {
+    const flags = [];
+    if (!a || !b || !hasPhoto(a) || !hasPhoto(b))
+      return { comparable: false, flags: ["Choose two photos."] };
+    if (a.id === b.id || a.date === b.date)
+      flags.push("Choose photos from two separate capture dates.");
+    if (a.region !== b.region) flags.push("Selected scalp views differ.");
+    if (!isConfirmed(a) || !isConfirmed(b))
+      flags.push("Capture setup was not fully confirmed in both entries.");
+    if (!a.quality || !b.quality)
+      flags.push("Image-quality information unavailable.");
+    else {
+      if (a.quality.flags.length || b.quality.flags.length)
+        flags.push("One or both photos has a capture-quality warning.");
+      if (Math.abs(a.quality.mean - b.quality.mean) > 25)
+        flags.push("Average brightness differs noticeably.");
+      if (Math.abs(a.quality.aspect - b.quality.aspect) > 0.15)
+        flags.push("Photo shape / aspect ratio differs.");
+      if (Math.abs(a.quality.edge - b.quality.edge) > 18)
+        flags.push("Visible edge detail differs noticeably.");
+    }
+    return { comparable: flags.length === 0, flags };
+  }
+  function defaultPair(entries, region) {
+    const candidates = entries
+      .filter((e) => e.region === region && hasPhoto(e))
+      .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+    const latest = candidates.at(-1),
+      earlier = latest
+        ? [...candidates].reverse().find((e) => e.date < latest.date)
+        : undefined;
+    return [earlier, latest];
+  }
+  function makeExport(entries, includePhotos = false) {
+    return {
+      format: "HairTrack-local-export",
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      containsPhotos: includePhotos && entries.some(hasPhoto),
+      notice:
+        "Sensitive personal observations; not diagnostic. Store and share carefully.",
+      records: entries.map((e) => {
+        const { image, ...rest } = e;
+        return includePhotos && hasPhoto(e) ? { ...rest, image } : rest;
+      }),
+    };
+  }
+  function makeSummary(entries) {
+    const lines = [
+      "HAIRTRACK — PERSONAL OBSERVATION SUMMARY",
+      "Not diagnostic. No hair counts, density estimates or medical conclusions.",
+      "Subjective diary observations and capture metadata only. Review photos separately with a clinician if appropriate.",
+      "",
+      `Entries: ${entries.length}`,
+    ];
+    for (const e of [...entries].sort((a, b) => a.date.localeCompare(b.date))) {
+      lines.push(
+        "",
+        e.date + " • " + (REGIONS[e.region] || "Unspecified"),
+        `Photo: ${hasPhoto(e) ? "Available in local diary" : "None"}`,
+        `Capture checklist: ${hasPhoto(e) ? (isConfirmed(e) ? "Confirmed by user" : "Incomplete") : "Not applicable"}`,
+      );
+      if (e.quality)
+        lines.push(
+          "Technical photo flags: " +
+            (e.quality.flags.join("; ") || "None from heuristic"),
+        );
+      if (e.shedding) lines.push("Self-reported shedding: " + e.shedding);
+      if (e.wellbeing) lines.push("Self-reported wellbeing: " + e.wellbeing);
+      if (e.notes) lines.push("Notes: " + e.notes);
+    }
+    return lines.join("\n");
+  }
+  return {
+    REGIONS,
+    CHECKS,
+    analyzePixels,
+    compareRecords,
+    defaultPair,
+    makeExport,
+    makeSummary,
+    hasPhoto,
+    isConfirmed,
+  };
+});
+</script><script>(function () {
+  "use strict";
+  const C = window.HairTrackCore,
+    $ = (id) => document.getElementById(id),
+    el = (tag, text, cls) => {
+      const e = document.createElement(tag);
+      if (text !== undefined) e.textContent = text;
+      if (cls) e.className = cls;
+      return e;
+    };
+  let db,
+    records = [],
+    demo = null,
+    photo = null,
+    photoToken = 0,
+    busy = false,
+    deleteAction = null;
+  const entries = () => demo || records,
+    localDate = () => {
+      const d = new Date();
+      return [
+        d.getFullYear(),
+        String(d.getMonth() + 1).padStart(2, "0"),
+        String(d.getDate()).padStart(2, "0"),
+      ].join("-");
+    };
+  const instructions = {
+    hairline:
+      "Face the camera with your hairline centered. Reuse the same head position and hair arrangement.",
+    left: "Capture your left temple from the same side angle and distance.",
+    right: "Capture your right temple from the same side angle and distance.",
+    crown:
+      "Ask someone to help photograph the crown or top from above. Keep the same head orientation and framing.",
+    part: "Photograph the same parting from above with a similar dry hairstyle.",
+  };
+  function message(text, error = false) {
+    $("status").textContent = text;
+    $("status").classList.toggle("error", error);
+  }
+  function selectOptions(node, opts, selected) {
+    node.replaceChildren();
+    for (const [value, text] of opts) {
+      const option = el("option", text);
+      option.value = value;
+      node.append(option);
+    }
+    if (selected !== undefined) node.value = selected;
+  }
+  function dbOpen() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) {
+        reject(new Error("Browser storage unavailable."));
+        return;
+      }
+      const request = indexedDB.open("HairTrackPrivateJournal-v1", 1);
+      request.onupgradeneeded = () => {
+        if (!request.result.objectStoreNames.contains("records"))
+          request.result.createObjectStore("records", { keyPath: "id" });
+      };
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+      request.onblocked = () =>
+        reject(new Error("Browser storage is blocked."));
+    });
+  }
+  function transaction(mode, operation) {
+    return new Promise((resolve, reject) => {
+      if (!db) {
+        reject(new Error("Local storage unavailable."));
+        return;
+      }
+      const tx = db.transaction("records", mode),
+        request = operation(tx.objectStore("records"));
+      tx.oncomplete = () => resolve(request.result);
+      tx.onerror = () => reject(tx.error || request.error);
+      tx.onabort = () =>
+        reject(tx.error || new Error("Storage transaction aborted"));
+    });
+  }
+  function showPanel(name) {
+    for (const tab of document.querySelectorAll("nav button")) {
+      if (tab.dataset.tab === name) tab.setAttribute("aria-current", "page");
+      else tab.removeAttribute("aria-current");
+    }
+    for (const n of ["capture", "compare", "journal", "privacy"])
+      $(n + "-panel").hidden = n !== name;
+    if (name === "compare") populateCompare(false);
+    if (name === "journal") renderJournal();
+  }
+  function refresh() {
+    $("record-count").textContent = String(entries().length);
+    $("record-caption").textContent = demo
+      ? "synthetic sample entries"
+      : "entries in this browser";
+    $("mode-label").textContent = demo
+      ? "Synthetic demo"
+      : "Your private records";
+    $("demo-notice").hidden = !demo;
+    $("demo-toggle").textContent = demo
+      ? "Exit demo"
+      : "Explore synthetic demo";
+    $("capture-demo-lock").hidden = !demo;
+    $("capture-form").hidden = !!demo;
+    $("capture-form")
+      .querySelectorAll("input,select,textarea,button")
+      .forEach((e) => (e.disabled = !!demo));
+    $("save-entry").disabled = !!demo || !db || busy;
+    for (const id of [
+      "download-data",
+      "download-summary",
+      "delete-all",
+      "include-photos",
+    ])
+      $(id).disabled = !!demo || records.length === 0 || !db;
+    $("include-photos").checked = false;
+    $("export-warning").hidden = true;
+    populateCompare(true);
+    renderJournal();
+    updateRegion(false);
+  }
+  function setQuality(quality) {
+    const box = $("capture-quality");
+    box.replaceChildren(el("strong", "On-device image check"));
+    if (!quality) {
+      box.classList.remove("warning");
+      box.append(
+        el(
+          "p",
+          "Choose a photo to inspect brightness, visible edge detail, clipping and image size. Photography heuristics only.",
+        ),
+      );
+      return;
+    }
+    const metrics = el("div", undefined, "metrics");
+    for (const [name, value] of [
+      ["Brightness (0–255)", quality.mean],
+      ["Visible edge detail", quality.edge],
+      [
+        "Very dark / bright pixels",
+        quality.darkPercent + "% / " + quality.brightPercent + "%",
+      ],
+      ["Source image", quality.sourceWidth + " × " + quality.sourceHeight],
+    ]) {
+      const cell = el("div");
+      cell.append(el("small", name), el("strong", String(value)));
+      metrics.append(cell);
+    }
+    box.append(metrics);
+    box.classList.toggle("warning", quality.flags.length > 0);
+    if (quality.flags.length) {
+      box.append(el("strong", "Capture caution"));
+      const list = el("ul");
+      quality.flags.forEach((x) => list.append(el("li", x)));
+      box.append(list);
+    } else box.append(el("strong", "No major image-quality warning"));
+    box.append(
+      el(
+        "p",
+        "Whole-image heuristics; hair, skin, background and lighting affect these values. No health inference is made.",
+      ),
+    );
+  }
+  function clearPhoto() {
+    photoToken++;
+    busy = false;
+    photo = null;
+    $("preview-image").removeAttribute("src");
+    $("preview-image").hidden = true;
+    $("preview-grid").hidden = true;
+    $("empty-preview").hidden = false;
+    $("clear-photo").hidden = true;
+    $("photo-file").value = "";
+    $("camera-file").value = "";
+    $("photo-consent").checked = false;
+    $("save-entry").disabled = !!demo || !db;
+    setQuality(null);
+  }
+  function updateRegion(reset) {
+    const region = $("region").value,
+      diary = region === "diary";
+    if (reset) {
+      clearPhoto();
+      for (const k of C.CHECKS) $("check-" + k).checked = false;
+    }
+    $("photo-section").hidden = diary;
+    $("protocol-box").hidden = diary;
+    $("view-instruction").textContent = instructions[region] || "";
+    const previous = C.defaultPair(entries(), region)[1];
+    $("reference-box").hidden = !previous || diary;
+    if (previous && !diary) {
+      $("reference-image").src = previous.image;
+      $("reference-date").textContent = previous.date;
+    } else $("reference-image").removeAttribute("src");
+  }
+  function scaledCanvas(source, w, h, max) {
+    const ratio = Math.min(1, max / Math.max(w, h)),
+      canvas = document.createElement("canvas");
+    canvas.width = Math.max(2, Math.round(w * ratio));
+    canvas.height = Math.max(2, Math.round(h * ratio));
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    if (!ctx) throw new Error("Canvas unavailable.");
+    ctx.fillStyle = "white";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+    return canvas;
+  }
+  function inspect(source, w, h) {
+    const mini = scaledCanvas(source, w, h, 160),
+      ctx = mini.getContext("2d");
+    return C.analyzePixels(
+      ctx.getImageData(0, 0, mini.width, mini.height),
+      w,
+      h,
+    );
+  }
+  async function loadPhoto(file) {
+    if (!file || demo) return;
+    clearPhoto();
+    const token = photoToken;
+    busy = true;
+    $("save-entry").disabled = true;
+    message("Reading photo locally…");
+    let url, source;
+    try {
+      if (file.size > 25 * 1024 * 1024)
+        throw new Error("Choose a photo under 25 MB.");
+      if (
+        file.type &&
+        !/^image\/(jpeg|jpg|png|webp|heic|heif|avif)$/i.test(file.type)
+      )
+        throw new Error("Choose a JPEG, PNG, WebP or supported camera image.");
+      if ("createImageBitmap" in window) {
+        try {
+          source = await createImageBitmap(file);
+        } catch {}
+      }
+      if (!source) {
+        url = URL.createObjectURL(file);
+        source = new Image();
+        source.src = url;
+        await source.decode();
+      }
+      const w = source.width || source.naturalWidth,
+        h = source.height || source.naturalHeight;
+      if (w * h > 40000000)
+        throw new Error("Choose a smaller image (under 40 megapixels).");
+      if (!w || !h) throw new Error("Image could not be decoded.");
+      const processed = scaledCanvas(source, w, h, 1000),
+        quality = inspect(source, w, h),
+        image = processed.toDataURL("image/jpeg", 0.85);
+      if (token !== photoToken) return;
+      photo = { image, quality };
+      $("preview-image").src = image;
+      $("preview-image").hidden = false;
+      $("preview-grid").hidden = false;
+      $("empty-preview").hidden = true;
+      $("clear-photo").hidden = false;
+      setQuality(quality);
+      message("Photo preview is in memory. It is not saved yet.");
+    } catch (e) {
+      if (token === photoToken) {
+        clearPhoto();
+        message(
+          "Photo not loaded: " + (e.message || "Unsupported image format."),
+          true,
+        );
+      }
+    } finally {
+      if (url) URL.revokeObjectURL(url);
+      if (source && typeof source.close === "function") source.close();
+      if (token === photoToken) {
+        busy = false;
+        $("save-entry").disabled = !!demo || !db;
+      }
+    }
+  }
+  function photoCandidates() {
+    return entries()
+      .filter((e) => e.region === $("compare-region").value && C.hasPhoto(e))
+      .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+  }
+  function populateCompare(reset) {
+    let region = $("compare-region").value || "crown",
+      before = $("compare-before").value,
+      after = $("compare-after").value;
+    const available = Object.entries(C.REGIONS).filter(([k]) => k !== "diary");
+    if (!available.some(([k]) => k === region)) region = "crown";
+    if (reset && !entries().some((e) => e.region === region && C.hasPhoto(e))) {
+      region = entries().find((e) => C.hasPhoto(e))?.region || region;
+    }
+    selectOptions($("compare-region"), available, region);
+    const candidates = photoCandidates(),
+      [defaultBefore, defaultAfter] = C.defaultPair(candidates, region),
+      opts = [["", "Choose date"], ...candidates.map((e) => [e.id, e.date])];
+    selectOptions(
+      $("compare-before"),
+      opts,
+      !reset && candidates.some((e) => e.id === before)
+        ? before
+        : defaultBefore?.id || "",
+    );
+    selectOptions(
+      $("compare-after"),
+      opts,
+      !reset && candidates.some((e) => e.id === after)
+        ? after
+        : defaultAfter?.id || "",
+    );
+    renderCompare();
+  }
+  function renderCompare() {
+    const candidates = photoCandidates(),
+      before = candidates.find((e) => e.id === $("compare-before").value),
+      after = candidates.find((e) => e.id === $("compare-after").value);
+    for (const [slot, entry] of [
+      ["before", before],
+      ["after", after],
+    ]) {
+      const img = $("photo-" + slot);
+      img.hidden = !entry;
+      $(slot + "-empty").hidden = !!entry;
+      $("caption-" + slot).textContent = entry
+        ? entry.date +
+          " · " +
+          C.REGIONS[entry.region] +
+          (entry.demo ? " · synthetic" : "")
+        : slot === "before"
+          ? "Earlier"
+          : "Later";
+      if (entry) img.src = entry.image;
+      else img.removeAttribute("src");
+    }
+    const box = $("comparison-result"),
+      result = C.compareRecords(before, after);
+    box.replaceChildren();
+    box.classList.toggle("warning", !!before && !!after && !result.comparable);
+    if (!before || !after) {
+      box.append(
+        el("strong", "Save two photos of the same view on different dates."),
+      );
+      return;
+    }
+    box.append(
+      el(
+        "strong",
+        result.comparable
+          ? "No major capture mismatch detected"
+          : "Compare cautiously",
+      ),
+    );
+    if (result.flags.length) {
+      const list = el("ul");
+      result.flags.forEach((x) => list.append(el("li", x)));
+      box.append(list);
+    }
+    box.append(
+      el(
+        "p",
+        `Brightness: ${before.quality?.mean ?? "—"} → ${after.quality?.mean ?? "—"} · edge detail: ${before.quality?.edge ?? "—"} → ${after.quality?.edge ?? "—"}.`,
+      ),
+    );
+    box.append(
+      el(
+        "p",
+        "Technical photo consistency only. Matching values do not establish matching angle, medical change or hair health. Inspect the images visually.",
+      ),
+    );
+  }
+  function renderJournal() {
+    const list = $("journal-list");
+    list.replaceChildren();
+    const sorted = [...entries()].sort(
+      (a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id),
+    );
+    if (!sorted.length) {
+      list.append(
+        el(
+          "div",
+          "No saved entries yet. Start a check-in, or explore the temporary synthetic demo.",
+          "card",
+        ),
+      );
+      return;
+    }
+    for (const entry of sorted) {
+      const card = el("article", undefined, "card entry");
+      if (C.hasPhoto(entry)) {
+        const img = el("img");
+        img.src = entry.image;
+        img.alt =
+          (entry.demo ? "Synthetic pattern" : "Saved photo") +
+          " · " +
+          C.REGIONS[entry.region];
+        card.append(img);
+      } else card.append(el("div", "≡", "diary-icon"));
+      const copy = el("div");
+      copy.append(el("h3", entry.date + " · " + C.REGIONS[entry.region]));
+      if (entry.demo)
+        copy.append(el("p", "SYNTHETIC SAMPLE — not patient data"));
+      if (entry.shedding) copy.append(el("p", "Shedding: " + entry.shedding));
+      if (entry.wellbeing)
+        copy.append(el("p", "Wellbeing: " + entry.wellbeing));
+      if (entry.notes) copy.append(el("p", entry.notes));
+      if (entry.quality)
+        copy.append(
+          el(
+            "p",
+            "Capture flags: " +
+              (entry.quality.flags.join("; ") || "None from heuristic"),
+          ),
+        );
+      card.append(copy);
+      if (!demo) {
+        const del = el("button", "Delete entry", "text");
+        del.addEventListener("click", () => askDelete(entry.id));
+        card.append(del);
+      }
+      list.append(card);
+    }
+  }
+  function askDelete(id) {
+    if (demo || !db) return;
+    deleteAction = id;
+    const all = id === "all";
+    $("delete-title").textContent = all
+      ? "Delete all local records?"
+      : "Delete this entry?";
+    $("delete-message").textContent = all
+      ? "This will remove all HairTrack records from this browser store. Exports and backups are not affected."
+      : "This entry and its local photo will be removed. Exports and backups are not affected.";
+    $("confirm-delete").textContent = all
+      ? "Delete everything"
+      : "Delete this entry";
+    $("delete-dialog").showModal();
+  }
+  function download(text, type, name) {
+    const url = URL.createObjectURL(new Blob([text], { type }));
+    const link = el("a");
+    link.href = url;
+    link.download = name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    message("Download requested. Review the unencrypted file before sharing.");
+  }
+  function syntheticImage(delta) {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 720;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#c6b09a";
+    ctx.fillRect(0, 0, 720, 720);
+    ctx.strokeStyle = `rgb(${50 + delta},54,47)`;
+    ctx.lineWidth = 7;
+    for (let x = -200; x < 900; x += 18) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.bezierCurveTo(x + 150, 240, x - 120, 460, x + 70, 720);
+      ctx.stroke();
+    }
+    ctx.fillStyle = "#f6f2e8";
+    ctx.fillRect(15, 15, 300, 46);
+    ctx.fillStyle = "#234136";
+    ctx.font = "bold 22px sans-serif";
+    ctx.fillText("SYNTHETIC PATTERN CARD", 23, 46);
+    return {
+      image: canvas.toDataURL("image/jpeg", 0.86),
+      quality: inspect(canvas, 720, 720),
+    };
+  }
+  function demoRecords() {
+    const check = Object.fromEntries(C.CHECKS.map((k) => [k, true]));
+    return [
+      {
+        id: "demo-a",
+        date: "2026-01-01",
+        region: "crown",
+        demo: true,
+        checks: check,
+        notes: "Illustrative pattern card A. Not patient data.",
+        ...syntheticImage(0),
+      },
+      {
+        id: "demo-b",
+        date: "2026-01-08",
+        region: "crown",
+        demo: true,
+        checks: check,
+        notes: "Illustrative pattern card B. Not patient data.",
+        ...syntheticImage(4),
+      },
+      {
+        id: "demo-c",
+        date: "2026-01-08",
+        region: "diary",
+        demo: true,
+        shedding: "Unsure",
+        wellbeing: "Okay",
+        notes: "Example diary wording only.",
+      },
+    ];
+  }
+  function setUp() {
+    selectOptions($("region"), Object.entries(C.REGIONS), "crown");
+    $("entry-date").value = localDate();
+    $("entry-date").max = localDate();
+    updateRegion(false);
+    for (const tab of document.querySelectorAll("nav button"))
+      tab.addEventListener("click", () => showPanel(tab.dataset.tab));
+    $("start-capture").addEventListener("click", () => {
+      showPanel("capture");
+      $("capture-panel").scrollIntoView({ block: "start" });
+      $("region").focus();
+    });
+    $("demo-toggle").addEventListener("click", () => {
+      if (!demo && photo) {
+        message(
+          "Remove or save your photo preview before entering demo mode.",
+          true,
+        );
+        return;
+      }
+      demo = demo ? null : demoRecords();
+      refresh();
+      showPanel(demo ? "compare" : "capture");
+      message(
+        demo
+          ? "Synthetic demo: nothing is stored or exported."
+          : "Back to your own local records.",
+      );
+    });
+    $("region").addEventListener("change", () => updateRegion(true));
+    $("clear-photo").addEventListener("click", () => {
+      clearPhoto();
+      message("Photo preview removed.");
+    });
+    for (const id of ["photo-file", "camera-file"])
+      $(id).addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (file) loadPhoto(file);
+      });
+    $("capture-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (demo || !db || busy) return;
+      const date = $("entry-date").value,
+        region = $("region").value,
+        notes = $("notes").value.trim(),
+        shedding = $("shedding").value,
+        wellbeing = $("wellbeing").value;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date > localDate()) {
+        message("Choose a valid capture date up to today.", true);
+        return;
+      }
+      if (region !== "diary" && !photo) {
+        message("Choose a photo or select Diary only.", true);
+        return;
+      }
+      if (region !== "diary" && !$("photo-consent").checked) {
+        message("Confirm local photo storage before saving.", true);
+        return;
+      }
+      if (region === "diary" && !notes && !shedding && !wellbeing) {
+        message(
+          "Add at least one optional diary observation before saving.",
+          true,
+        );
+        return;
+      }
+      const entry = {
+        id:
+          globalThis.crypto?.randomUUID?.() ||
+          String(Date.now()) + "-" + Math.random().toString(36).slice(2),
+        date,
+        region,
+        notes,
+        shedding,
+        wellbeing,
+        checks: Object.fromEntries(
+          C.CHECKS.map((k) => [k, $("check-" + k).checked]),
+        ),
+      };
+      if (region !== "diary") Object.assign(entry, photo);
+      busy = true;
+      $("save-entry").disabled = true;
+      try {
+        await transaction("readwrite", (store) => store.add(entry));
+        records = await transaction("readonly", (store) => store.getAll());
+        clearPhoto();
+        $("capture-form").reset();
+        $("region").value = region;
+        $("entry-date").value = localDate();
+        for (const k of C.CHECKS) $("check-" + k).checked = false;
+        refresh();
+        message("Saved locally. No data was uploaded.");
+      } catch (e) {
+        message(
+          "Not saved: " +
+            (e.message || "Local storage may be full or unavailable."),
+          true,
+        );
+      } finally {
+        busy = false;
+        $("save-entry").disabled = !!demo || !db;
+      }
+    });
+    $("compare-region").addEventListener("change", () => {
+      const selected = $("compare-region").value;
+      selectOptions($("compare-before"), []);
+      selectOptions($("compare-after"), []);
+      populateCompare(false);
+      $("compare-region").value = selected;
+    });
+    for (const id of ["compare-before", "compare-after"])
+      $(id).addEventListener("change", renderCompare);
+    $("include-photos").addEventListener("change", () => {
+      $("export-warning").hidden = !$("include-photos").checked;
+    });
+    $("download-data").addEventListener("click", () => {
+      if (!demo && records.length)
+        download(
+          JSON.stringify(
+            C.makeExport(records, $("include-photos").checked),
+            null,
+            2,
+          ),
+          "application/json",
+          "hairtrack-data-" + localDate() + ".json",
+        );
+    });
+    $("download-summary").addEventListener("click", () => {
+      if (!demo && records.length)
+        download(
+          C.makeSummary(records),
+          "text/plain",
+          "hairtrack-summary-" + localDate() + ".txt",
+        );
+    });
+    $("delete-all").addEventListener("click", () => askDelete("all"));
+    $("cancel-delete").addEventListener("click", () => {
+      $("delete-dialog").close();
+      deleteAction = null;
+    });
+    $("confirm-delete").addEventListener("click", async () => {
+      if (demo || !deleteAction) return;
+      const action = deleteAction;
+      deleteAction = null;
+      $("delete-dialog").close();
+      try {
+        await transaction("readwrite", (store) =>
+          action === "all" ? store.clear() : store.delete(action),
+        );
+        records = await transaction("readonly", (store) => store.getAll());
+        if (action === "all") clearPhoto();
+        refresh();
+        message(
+          action === "all"
+            ? "All local records deleted."
+            : "Local entry deleted.",
+        );
+      } catch (e) {
+        message(
+          "Deletion failed: " + (e.message || "Storage unavailable."),
+          true,
+        );
+      }
+    });
+    $("save-entry").disabled = true;
+    dbOpen()
+      .then(async (result) => {
+        db = result;
+        db.onversionchange = () => {
+          db.close();
+          db = null;
+          $("storage-status").textContent =
+            "Storage changed; reopen this page.";
+          refresh();
+        };
+        records = await transaction("readonly", (store) => store.getAll());
+        $("storage-status").textContent = "Local vault ready";
+        refresh();
+      })
+      .catch((e) => {
+        if (db) {
+          db.close();
+          db = null;
+        }
+        $("storage-status").textContent = "Local vault unavailable";
+        message(
+          "This browser could not open the local vault. Try the same HTML in a regular browser profile or localhost. No records are saved.",
+          true,
+        );
+        refresh();
+      });
+  }
+  setUp();
+})();
+</script></body></html>

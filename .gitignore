@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.heic
+*.json
+*.txt
+*.zip
+.env*
